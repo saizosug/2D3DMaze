@@ -11,4 +11,8 @@ I might list things I need to do!!
 
  yeah just incase I forget tomorrow what to do. 
  My neck hurts Ill leave now BYE!!
- 
+
+ 8/30/2026 14:40
+ I have made all the movements and made a goal but
+ I can't land on the goal!!
+ It's fine for now progress was made
