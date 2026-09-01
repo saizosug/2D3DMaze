@@ -5,10 +5,12 @@ import java.util.Scanner;
 
 public class Maze {
 
-    private int[][] maze;
+    private int[][] mazeLv1;
+    private int width;
+    private int length;
 
     public Maze() {
-        maze = new int[][] {
+        mazeLv1 = new int[][] {
                 { 0, 0, 0, 0, 0, 0, 0 },
                 { 0, 0, 1, 1, 1, 1, 0 },
                 { 0, 1, 1, 0, 0, 1, 0 },
@@ -17,35 +19,34 @@ public class Maze {
                 { 0, 0, 2, 0, 0, 3, 0 },
                 { 0, 0, 0, 0, 0, 0, 0 }
         };
-        mazeGenerator();
-    }
-
-    public void mazeGenerator() {
-        ArrayList<Integer> row = new ArrayList<>();
-        for (int y = 0; y <= 6; y++) {
-            for (int x = 0; x <= 6; x++) {
-                row.add(maze[y][x]);
-            }
-            System.out.println(row);
-            row.clear();
-        }
+        width = 6;
+        length = 6;
         mainCharacter();
     }
 
     public void mainCharacter() {
         Scanner scanner = new Scanner(System.in);
-        int x = findYpos();
-        int y = findXpos();
-        String direction = scanner.next();
-        movement(direction);
-        if (!ifGoal()) {
+        while (!ifGoal()) {
             mazeGenerator();
+            String direction = scanner.next();
+            movement(direction);
         }
+        scanner.close();
         System.out.println("You WIN!");
     }
 
-    public void movement(String direction) {
+    public void mazeGenerator() {
+        ArrayList<Integer> row = new ArrayList<>();
+        for (int y = 0; y <= length; y++) {
+            for (int x = 0; x <= width; x++) {
+                row.add(mazeLv1[y][x]);
+            }
+            System.out.println(row);
+            row.clear();
+        }
+    }
 
+    public void movement(String direction) {
         if (direction.equals("w")) {
             if (wallCheck("up")) {
                 changePos(findYpos() - 1, findXpos(), findYpos(), findXpos());
@@ -82,25 +83,27 @@ public class Maze {
     }
 
     public void changePos(int nextY, int nextX, int curY, int curX) {
-        maze[nextY][nextX] = 2;
-        maze[curY][curX] = 1;
+        mazeLv1[nextY][nextX] = 2;
+        mazeLv1[curY][curX] = 1;
     }
 
     public boolean wallcheck2(int y, int x) {
-        if (maze[y][x] == 0) {
+        if (mazeLv1[y][x] == 0) {
             return false;
-        } else if (maze[y][x] == 1) {
+        } else if (mazeLv1[y][x] == 1) {
             return true;
-        } else {
+        } else if (mazeLv1[y][x] == 3) {
+            return true;
+        }else {
             System.out.println("Error: No wall");
             return false;
         }
     }
 
     public int findYpos() {
-        for (int y = 0; y <= 6; y++) {
-            for (int x = 0; x <= 6; x++) {
-                if (maze[y][x] == 2) {
+        for (int y = 0; y <= length; y++) {
+            for (int x = 0; x <= width; x++) {
+                if (mazeLv1[y][x] == 2) {
                     return y;
                 }
             }
@@ -110,9 +113,9 @@ public class Maze {
     }
 
     public int findXpos() {
-        for (int y = 0; y <= 6; y++) {
-            for (int x = 0; x <= 6; x++) {
-                if (maze[y][x] == 2) {
+        for (int y = 0; y <= length; y++) {
+            for (int x = 0; x <= width; x++) {
+                if (mazeLv1[y][x] == 2) {
                     return x;
                 }
             }
@@ -122,9 +125,9 @@ public class Maze {
     }
 
     public int findGYpos() {
-        for (int y = 0; y <= 6; y++) {
-            for (int x = 0; x <= 6; x++) {
-                if (maze[y][x] == 3) {
+        for (int y = 0; y <= length; y++) {
+            for (int x = 0; x <= width; x++) {
+                if (mazeLv1[y][x] == 3) {
                     return y;
                 }
             }
@@ -134,9 +137,9 @@ public class Maze {
     }
 
     public int findGXpos() {
-        for (int y = 0; y <= 6; y++) {
-            for (int x = 0; x <= 6; x++) {
-                if (maze[y][x] == 3) {
+        for (int y = 0; y <= length; y++) {
+            for (int x = 0; x <= width; x++) {
+                if (mazeLv1[y][x] == 3) {
                     return x;
                 }
             }
@@ -145,8 +148,19 @@ public class Maze {
         return 100;
     }
 
+    public boolean findGoal(){
+        for (int y = 0; y <= length; y++) {
+            for (int x = 0; x <= width; x++) {
+                if (mazeLv1[y][x] == 3) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean ifGoal() {
-        if (findGXpos() == findXpos() && findGYpos() == findYpos()) {
+        if (!findGoal()) {
             return true;
         } else {
             return false;

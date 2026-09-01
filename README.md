@@ -16,3 +16,7 @@ I might list things I need to do!!
  I have made all the movements and made a goal but
  I can't land on the goal!!
  It's fine for now progress was made
+
+ 8/31/2026 20:12
+ Fixed the goal so you can actually goal!!
+ 
